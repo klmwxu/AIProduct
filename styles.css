@@ -1,0 +1,265 @@
+/* ============================================================
+   Invalid API Key 错误提示 - HTML/CSS 原型
+   设计说明:
+   - 深色背景的 toast 卡片
+   - 顶部:警示图标 + 标题(Invalid API key.)
+   - 中部:错误描述(Unauthorized User API key)
+   - 底部:可点击的请求 ID 复制按钮
+   ============================================================ */
+
+:root {
+    --bg-page: #0d0d10;
+    --bg-page-2: #141418;
+    --toast-bg: #1c1c1f;
+    --toast-bg-2: #232327;
+    --toast-border: #2a2a2f;
+    --text-primary: #f1f1f3;
+    --text-secondary: #b6b6bd;
+    --text-tertiary: #7a7a82;
+    --accent-warning: #f5a524;
+    --accent-warning-soft: rgba(245, 165, 36, 0.12);
+    --link: #8ab4ff;
+    --link-hover: #a9c6ff;
+    --shadow-toast: 0 16px 48px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35);
+    --radius-toast: 12px;
+    --radius-btn: 8px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                 "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+    background: radial-gradient(circle at 20% 0%, #1a1a20 0%, var(--bg-page) 60%);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.page {
+    min-height: 100vh;
+    padding: 64px 24px 96px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.page__header {
+    text-align: center;
+    margin-bottom: 48px;
+}
+
+.page__title {
+    margin: 0 0 8px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: var(--text-primary);
+}
+
+.page__subtitle {
+    margin: 0;
+    font-size: 13px;
+    color: var(--text-tertiary);
+}
+
+/* ---------------- 演示区域 ---------------- */
+.demo-area {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+}
+
+/* ---------------- 错误 Toast ---------------- */
+.error-toast {
+    width: 100%;
+    background: linear-gradient(180deg, var(--toast-bg-2) 0%, var(--toast-bg) 100%);
+    border: 1px solid var(--toast-border);
+    border-radius: var(--radius-toast);
+    padding: 14px 16px 12px;
+    box-shadow: var(--shadow-toast);
+    animation: toastIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.error-toast--enter {
+    animation: toastIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes toastIn {
+    0%   { opacity: 0; transform: translateY(-6px) scale(0.985); }
+    100% { opacity: 1; transform: translateY(0)    scale(1); }
+}
+
+.error-toast__header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+
+.error-toast__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    background: var(--accent-warning-soft);
+    color: var(--accent-warning);
+    flex: 0 0 auto;
+}
+
+.error-toast__title {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: 0.1px;
+}
+
+.error-toast__body {
+    padding: 2px 0 10px 36px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.error-toast__message {
+    margin: 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+.error-toast__footer {
+    padding: 10px 0 2px 36px;
+}
+
+/* ---------------- 复制按钮 ---------------- */
+.error-toast__copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    padding: 4px 8px;
+    margin: -4px -8px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-btn);
+    color: var(--link);
+    font-size: 12.5px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.error-toast__copy:hover {
+    background: rgba(138, 180, 255, 0.08);
+    color: var(--link-hover);
+}
+
+.error-toast__copy:focus-visible {
+    outline: none;
+    border-color: rgba(138, 180, 255, 0.45);
+    background: rgba(138, 180, 255, 0.08);
+}
+
+.error-toast__copy:active {
+    background: rgba(138, 180, 255, 0.14);
+}
+
+.error-toast__copy-label {
+    font-weight: 500;
+}
+
+.error-toast__request-id {
+    color: var(--text-tertiary);
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px;
+    letter-spacing: 0.2px;
+}
+
+.error-toast__copy-icon {
+    opacity: 0.65;
+    transition: opacity 0.15s ease;
+}
+
+.error-toast__copy:hover .error-toast__copy-icon {
+    opacity: 1;
+}
+
+/* ---------------- 控制面板 ---------------- */
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.ghost-btn {
+    appearance: none;
+    border: 1px solid var(--toast-border);
+    background: var(--bg-page-2);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: var(--radius-btn);
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.ghost-btn:hover {
+    color: var(--text-primary);
+    border-color: #3a3a40;
+    background: #1f1f24;
+}
+
+.control-panel__hint {
+    font-size: 12px;
+    color: var(--text-tertiary);
+}
+
+/* ---------------- 复制成功 Snackbar ---------------- */
+.snack {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translate(-50%, 16px);
+    padding: 8px 14px;
+    background: #2a2a2f;
+    border: 1px solid #3a3a40;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: var(--text-primary);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.snack--show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 520px) {
+    .page {
+        padding: 40px 16px 80px;
+    }
+
+    .error-toast__body,
+    .error-toast__footer {
+        padding-left: 0;
+    }
+
+    .error-toast__request-id {
+        font-size: 11.5px;
+        word-break: break-all;
+    }
+}
