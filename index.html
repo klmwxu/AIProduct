@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invalid API Key - 错误提示原型</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="page">
+        <div class="page__header">
+            <h1 class="page__title">错误提示原型</h1>
+            <p class="page__subtitle">Invalid API Key 弹窗组件</p>
+        </div>
+
+        <div class="demo-area">
+            <!-- 错误提示卡片 -->
+            <div class="error-toast" role="alert" aria-live="assertive">
+                <div class="error-toast__header">
+                    <span class="error-toast__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                            <line x1="12" y1="9" x2="12" y2="13"></line>
+                            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                        </svg>
+                    </span>
+                    <span class="error-toast__title">Invalid API key.</span>
+                </div>
+
+                <div class="error-toast__body">
+                    <p class="error-toast__message">Unauthorized User API key</p>
+                </div>
+
+                <div class="error-toast__footer">
+                    <button type="button" class="error-toast__copy" id="copyBtn">
+                        <span class="error-toast__copy-label">Copy Request</span>
+                        <span class="error-toast__request-id">(922b37d4-b7c2-4d44-891e-4e457db0b55d)</span>
+                        <svg class="error-toast__copy-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 触发按钮区域 -->
+            <div class="control-panel">
+                <button type="button" class="ghost-btn" id="reshowBtn">重新显示提示</button>
+                <span class="control-panel__hint">点击上方 "Copy Request" 可复制请求 ID</span>
+            </div>
+        </div>
+
+        <!-- 复制成功的轻提示 -->
+        <div class="snack" id="snack" role="status" aria-live="polite">已复制请求 ID</div>
+    </div>
+
+    <script>
+        const copyBtn = document.getElementById('copyBtn');
+        const snack = document.getElementById('snack');
+        const reshowBtn = document.getElementById('reshowBtn');
+        const toast = document.querySelector('.error-toast');
+
+        copyBtn.addEventListener('click', async () => {
+            const requestId = '922b37d4-b7c2-4d44-891e-4e457db0b55d';
+            try {
+                await navigator.clipboard.writeText(requestId);
+            } catch (e) {
+                const ta = document.createElement('textarea');
+                ta.value = requestId;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+            }
+            snack.classList.add('snack--show');
+            setTimeout(() => snack.classList.remove('snack--show'), 1600);
+        });
+
+        reshowBtn.addEventListener('click', () => {
+            toast.classList.remove('error-toast--enter');
+            void toast.offsetWidth;
+            toast.classList.add('error-toast--enter');
+        });
+    </script>
+</body>
+</html>
